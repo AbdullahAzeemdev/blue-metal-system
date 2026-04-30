@@ -10,6 +10,9 @@ document.getElementById("date").innerText =
 // 🚀 INIT
 document.addEventListener("DOMContentLoaded", () => {
   loadRates();
+
+  // 🔁 discount change par live update
+  document.getElementById("discount").addEventListener("input", render);
 });
 
 // 📡 load API
@@ -27,16 +30,40 @@ async function loadRates() {
   }
 }
 
-// 📦 dropdown fill
+// 📦 section dropdown fill
 function fillDropdown() {
   const section = document.getElementById("section");
   section.innerHTML = "";
 
-  Object.keys(rates).forEach(key => {
+  Object.keys(rates).forEach((key, index) => {
     const opt = document.createElement("option");
     opt.value = key;
     opt.text = key;
     section.appendChild(opt);
+
+    // 👇 pehla option auto select
+    if (index === 0) {
+      section.value = key;
+    }
+  });
+
+  updateFinish(); // 👈 finish bhi load karo
+}
+
+// 🔄 finish dropdown update (IMPORTANT FIX)
+function updateFinish() {
+  const section = document.getElementById("section").value;
+  const finish = document.getElementById("finish");
+
+  finish.innerHTML = "";
+
+  if (!section || !rates[section]) return;
+
+  Object.keys(rates[section]).forEach(f => {
+    const opt = document.createElement("option");
+    opt.value = f;
+    opt.text = f;
+    finish.appendChild(opt);
   });
 }
 
@@ -84,7 +111,7 @@ function render() {
     tbody.appendChild(row);
   });
 
-  // 💰 discount (LIVE FIX)
+  // 💰 discount
   let discount = parseFloat(document.getElementById("discount").value) || 0;
 
   const disc = (grand * discount) / 100;
