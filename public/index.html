@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Blue Metal System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <h1>BLUE METAL SOFTWARE</h1>
+
+  <div class="top">
+    <input id="customer" placeholder="Customer Name">
+    <span id="date"></span>
+  </div>
+
+  <div class="form">
+
+    <select id="section"></select>
+
+    <select id="finish">
+      <option value="dull">DULL</option>
+      <option value="ch">CH</option>
+      <option value="brn">BRN</option>
+      <option value="wood">WOOD</option>
+    </select>
+
+    <input id="length" type="number" placeholder="Length">
+    <input id="qty" type="number" value="1">
+
+    <button onclick="addItem()">Add</button>
+
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Section</th>
+        <th>Finish</th>
+        <th>Rate</th>
+        <th>Length</th>
+        <th>Qty</th>
+        <th>Total</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="summary">
+    <input id="discount" type="number" placeholder="Discount %">
+
+    <h3>Total: <span id="total">0</span></h3>
+    <h3>Discount: <span id="disc">0</span></h3>
+    <h2>Final: <span id="final">0</span></h2>
+  </div>
+
+  <div class="actions">
+    <button onclick="printBill()">Print</button>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+body {
+  font-family: "Segoe UI";
+  margin: 0;
+  background: linear-gradient(135deg, #e6f0ff, #ffffff);
+}
+
+.app {
+  width: 92%;
+  max-width: 1100px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #1f3c88;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+input, select {
+  padding: 12px;
+  flex: 1;
+  min-width: 120px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+button {
+  padding: 12px 15px;
+  background: #1f3c88;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #14285a;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th {
+  background: #1f3c88;
+  color: white;
+  padding: 10px;
+}
+
+td {
+  text-align: center;
+  padding: 10px;
+}
+
+.summary {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.actions {
+  text-align: center;
+  margin-top: 20px;
+}

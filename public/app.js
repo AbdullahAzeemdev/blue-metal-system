@@ -1,0 +1,94 @@
+let rates = {};
+let items = [];
+
+const tbody = document.getElementById("tbody");
+
+// 📅 date
+document.getElementById("date").innerText =
+  new Date().toLocaleDateString();
+
+// 🚀 INIT
+document.addEventListener("DOMContentLoaded", () => {
+  loadRates();
+});
+
+// 📡 load API
+async function loadRates() {
+  try {
+    const res = await fetch("/rates");
+    rates = await res.json();
+
+    fillDropdown();
+  } catch (err) {
+    console.log("API error:", err);
+  }
+}
+
+// 📦 dropdown fill
+function fillDropdown() {
+  const section = document.getElementById("section");
+  section.innerHTML = "";
+
+  Object.keys(rates).forEach(key => {
+    const opt = document.createElement("option");
+    opt.value = key;
+    opt.text = key;
+    section.appendChild(opt);
+  });
+}
+
+// ➕ add item
+function addItem() {
+  const section = document.getElementById("section").value;
+  const finish = document.getElementById("finish").value;
+  const length = Number(document.getElementById("length").value);
+  const qty = Number(document.getElementById("qty").value);
+
+  const rate = rates?.[section]?.[finish] || 0;
+  const total = rate * length * qty;
+
+  items.push({ section, finish, rate, length, qty, total });
+
+  render();
+}
+
+// 📊 render table
+function render() {
+  tbody.innerHTML = "";
+  let grand = 0;
+
+  items.forEach((i, index) => {
+    grand += i.total;
+
+    tbody.innerHTML += `
+      <tr>
+        <td>${i.section}</td>
+        <td>${i.finish}</td>
+        <td>${i.rate}</td>
+        <td>${i.length}</td>
+        <td>${i.qty}</td>
+        <td>${i.total}</td>
+        <td><button onclick="removeItem(${index})">X</button></td>
+      </tr>
+    `;
+  });
+
+  const discount = Number(document.getElementById("discount").value) || 0;
+  const disc = (grand * discount) / 100;
+  const final = grand - disc;
+
+  document.getElementById("total").innerText = grand;
+  document.getElementById("disc").innerText = disc;
+  document.getElementById("final").innerText = final;
+}
+
+// ❌ remove item
+function removeItem(i) {
+  items.splice(i, 1);
+  render();
+}
+
+// 🖨 print
+function printBill() {
+  window.print();
+}
