@@ -15,7 +15,10 @@ document.addEventListener("DOMContentLoaded", () => {
 // 📡 load API
 async function loadRates() {
   try {
-    const res = await fetch("/rates");
+    const res = await fetch("https://blue-metal-system.onrender.com/rates");
+
+    if (!res.ok) throw new Error("API error");
+
     rates = await res.json();
 
     fillDropdown();
@@ -41,8 +44,14 @@ function fillDropdown() {
 function addItem() {
   const section = document.getElementById("section").value;
   const finish = document.getElementById("finish").value;
-  const length = Number(document.getElementById("length").value);
-  const qty = Number(document.getElementById("qty").value);
+
+  const length = parseFloat(document.getElementById("length").value) || 0;
+  const qty = parseFloat(document.getElementById("qty").value) || 0;
+
+  if (!section || !finish) {
+    alert("Please select section and finish");
+    return;
+  }
 
   const rate = rates?.[section]?.[finish] || 0;
   const total = rate * length * qty;
@@ -60,20 +69,24 @@ function render() {
   items.forEach((i, index) => {
     grand += i.total;
 
-    tbody.innerHTML += `
-      <tr>
-        <td>${i.section}</td>
-        <td>${i.finish}</td>
-        <td>${i.rate}</td>
-        <td>${i.length}</td>
-        <td>${i.qty}</td>
-        <td>${i.total}</td>
-        <td><button onclick="removeItem(${index})">X</button></td>
-      </tr>
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${i.section}</td>
+      <td>${i.finish}</td>
+      <td>${i.rate}</td>
+      <td>${i.length}</td>
+      <td>${i.qty}</td>
+      <td>${i.total}</td>
+      <td><button onclick="removeItem(${index})">X</button></td>
     `;
+
+    tbody.appendChild(row);
   });
 
-  const discount = Number(document.getElementById("discount").value) || 0;
+  // 💰 discount (LIVE FIX)
+  let discount = parseFloat(document.getElementById("discount").value) || 0;
+
   const disc = (grand * discount) / 100;
   const final = grand - disc;
 

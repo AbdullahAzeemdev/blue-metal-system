@@ -21,7 +21,7 @@
     <select id="section"></select>
 
     <select id="finish">
-      <option value="dull">DULL</option>
+      <option value="dull" selected>DULL</option>
       <option value="ch">CH</option>
       <option value="brn">BRN</option>
       <option value="wood">WOOD</option>
@@ -51,7 +51,9 @@
   </table>
 
   <div class="summary">
-    <input id="discount" type="number" placeholder="Discount %">
+
+    <!-- 🔥 IMPORTANT FIX -->
+    <input id="discount" type="number" placeholder="Discount %" oninput="render()">
 
     <h3>Total: <span id="total">0</span></h3>
     <h3>Discount: <span id="disc">0</span></h3>
@@ -65,5 +67,6 @@
 </div>
 
 <script src="app.js"></script>
+
 </body>
 </html>
